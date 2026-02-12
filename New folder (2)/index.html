@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queen Heer 👑🎂</title>
+
+<!-- Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://unpkg.com/typeit@8.7.0/dist/index.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  font-family:'Poppins',sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top,#1a002d,#000);
+  overflow:hidden;
+  color:white;
+}
+
+/* Glass Card */
+.container{
+  text-align:center;
+  backdrop-filter:blur(20px);
+  background:rgba(255,255,255,0.05);
+  padding:40px;
+  border-radius:25px;
+  box-shadow:0 0 40px rgba(255,0,255,0.6);
+  width:360px;
+  z-index:2;
+  position:relative;
+}
+
+h1{
+  font-size:26px;
+  text-shadow:0 0 15px #ff00ff;
+}
+
+#gift{
+  font-size:90px;
+  cursor:pointer;
+  transition:0.4s;
+}
+
+#gift:hover{
+  transform:scale(1.2) rotate(10deg);
+}
+
+blockquote{
+  background:rgba(0,0,0,0.6);
+  padding:20px;
+  border-radius:15px;
+  margin-top:20px;
+  min-height:80px;
+}
+
+#icons{
+  margin-top:20px;
+  display:none;
+}
+
+#icons span{
+  font-size:35px;
+  margin:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#icons span:hover{
+  transform:scale(1.3);
+  filter:drop-shadow(0 0 15px gold);
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  color:#ff4da6;
+  animation: floatUp 6s linear infinite;
+  font-size:20px;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(100vh);opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3c92c2e9f4.mp3?filename=romantic-background-112199.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<h1>👑 Happy Birthday Heer 🎂</h1>
+
+<div id="gift">🎁</div>
+
+<blockquote>
+<p id="typing"></p>
+</blockquote>
+
+<div id="icons">
+  <span onclick="showMessage('It’s your birthday… so I’ll behave today. Maybe. 😌🎂')">🎂</span>
+
+  <span onclick="showMessage('Heer, you deserve cake, happiness… and maybe a little extra attention. 😉')">🎁</span>
+
+  <span onclick="showMessage('I was going to write something serious… but your smile distracted me. 😄✨')">🥳</span>
+
+  <span onclick="showMessage('Don’t worry, I won’t write a long speech… I’ll just say you’re kinda special. ✨')">💖</span>
+
+  <span onclick="showMessage('So… when are we claiming that birthday coffee treat? ☕😉')">☕</span>
+
+</div>
+
+</div>
+
+<script>
+
+let typeInstance=null;
+
+document.getElementById("gift").onclick = async function(){
+
+  const { value: name } = await Swal.fire({
+    title:"Enter cute Name 👑",
+    input:"text"
+  });
+
+  if(name && name.toLowerCase()==="heer"){
+
+    document.getElementById("gift").style.display="none";
+    document.getElementById("bgMusic").play();
+
+    showMessage("It’s all about celebrating you tonight, Heer. 🎂✨🥳");
+
+    document.getElementById("icons").style.display="block";
+
+    createHearts();
+    fireConfetti();
+
+  } else {
+    Swal.fire("Only Queen Heer allowed 👑💖");
+  }
+};
+
+function showMessage(text){
+
+  if(typeInstance){
+    typeInstance.destroy();
+  }
+
+  document.getElementById("typing").innerHTML="";
+
+  typeInstance = new TypeIt("#typing",{
+    strings:[text],
+    speed:50,
+    cursor:true
+  }).go();
+
+  fireConfetti();
+}
+
+function fireConfetti(){
+  confetti({
+    particleCount:120,
+    spread:80,
+    origin:{y:0.6}
+  });
+}
+
+function createHearts(){
+  setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove()},6000);
+  },500);
+}
+
+</script>
+
+</body>
+</html>
